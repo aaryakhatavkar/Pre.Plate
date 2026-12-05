@@ -1,0 +1,98 @@
+/* =========================================================
+   Preplate — PCCOE Smart College Canteen (style.css)
+   ========================================================= */
+
+body {
+  background-color: #FFF8F0;
+  color: #3B2314;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Floating cute food stickers on hero/login */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(-4deg); }
+  50% { transform: translateY(-14px) rotate(6deg); }
+}
+
+@keyframes floatMedium {
+  0%, 100% { transform: translateY(0px) rotate(5deg); }
+  50% { transform: translateY(-18px) rotate(-6deg); }
+}
+
+@keyframes popBounce {
+  0% { transform: scale(0.5) translateY(20px); opacity: 0; }
+  60% { transform: scale(1.08) translateY(-4px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes stickerWiggle {
+  0%, 100% { transform: rotate(-6deg) scale(1); }
+  50% { transform: rotate(8deg) scale(1.12); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: floatMedium 3.6s ease-in-out infinite;
+}
+
+.animate-pop-bounce {
+  animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-wiggle {
+  animation: stickerWiggle 1.8s ease-in-out infinite;
+}
+
+/* Custom scrollbar for category pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Sticker shadow look */
+.sticker-badge {
+  filter: drop-shadow(0 4px 6px rgba(59, 35, 20, 0.12));
+}
+
+/* Veg / Non-Veg indicator box */
+.diet-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid;
+  flex-shrink: 0;
+}
+
+.diet-dot::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+}
+
+.diet-veg {
+  border-color: #16A34A;
+}
+
+.diet-veg::after {
+  background-color: #16A34A;
+}
+
+.diet-nonveg {
+  border-color: #DC2626;
+}
+
+.diet-nonveg::after {
+  background-color: #DC2626;
+}
